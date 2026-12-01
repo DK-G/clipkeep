@@ -13,7 +13,6 @@ import {
   FacebookIcon, PinterestIcon, ThreadsIcon, BlueskyIcon,
   BilibiliIcon, DiscordIcon, Lemon8Icon,
 } from '@/components/platform-icons';
-import { LiveStatsTicker } from '@/components/analytics/live-stats-ticker';
 
 type HomeProps = {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
@@ -597,9 +596,11 @@ export default async function HomePage({ searchParams }: HomeProps) {
 
         <HistorySection locale={locale} />
         
-        <div className="mt-16">
-          <LiveStatsTicker locale={locale} />
-        </div>
+        {locale === 'ja' && (
+          <Link href="/ja/tools/srt-time-shift" className="mt-10 inline-block font-semibold text-indigo-700 underline underline-offset-4 dark:text-indigo-300">
+            SRT字幕の時間を一括調整
+          </Link>
+        )}
       </div>
 
       <section className="mb-16 grid gap-4 md:grid-cols-3">

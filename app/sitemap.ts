@@ -86,6 +86,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entries.push(...makeEntries(path, ALL_LOCALES, 0.5, "monthly"));
   }
 
+  entries.push({
+    url: getLocalizedUrl('/tools/srt-time-shift', 'ja'),
+    lastModified: new Date('2026-12-02'),
+  });
+
   // ── Platform status (Track A linkable asset, English-only data page) ──────
   entries.push({
     url: getLocalizedUrl("/platform-status", "en"),
