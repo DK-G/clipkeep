@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { getLocalizedUrl } from '@/lib/metadata-helper';
 
 const title = 'SRT字幕の時間を一括調整';
@@ -26,6 +27,11 @@ export default function SrtTimeShiftPage() {
         <p>映像より字幕が2秒早く出る場合は「2」を入力します。字幕が1.25秒遅く出る場合は「-1.25」を入力します。たとえば開始時刻が 00:00:05,000 の字幕は、「-1.25」で 00:00:03,750 から表示されます。</p>
         <p>マイナスにずらして開始時刻が0秒を下回る字幕は、0秒から表示します。終了時刻も0秒以下になる字幕は出力から省き、件数を表示します。調整結果は別ファイルとして保存します。動画と一緒に再生して確認できます。</p>
         <p>再生するほどずれが大きくなる場合は、区間ごとの調整や再生速度の補正が必要です。このツールは全字幕に同じ秒数を加減します。</p>
+        <p>
+          <Link href="/ja/tools/video-backup-guide" className="font-semibold text-indigo-700 underline underline-offset-4 dark:text-indigo-300">
+            動画と字幕をセットでバックアップする方法
+          </Link>
+        </p>
       </section>
     </main>
   );

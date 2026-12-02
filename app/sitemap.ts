@@ -91,6 +91,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: new Date('2026-12-02'),
   });
 
+  entries.push({
+    url: getLocalizedUrl('/tools/video-backup-guide', 'ja'),
+    lastModified: new Date('2026-12-02'),
+  });
+
   // ── Platform status (Track A linkable asset, English-only data page) ──────
   entries.push({
     url: getLocalizedUrl("/platform-status", "en"),
