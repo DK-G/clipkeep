@@ -597,9 +597,10 @@ export default async function HomePage({ searchParams }: HomeProps) {
         <HistorySection locale={locale} />
         
         {locale === 'ja' && (
-          <Link href="/ja/tools/srt-time-shift" className="mt-10 inline-block font-semibold text-indigo-700 underline underline-offset-4 dark:text-indigo-300">
-            SRT字幕の時間を一括調整
-          </Link>
+          <ul className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-3 font-semibold text-indigo-700 underline-offset-4 dark:text-indigo-300">
+            <li><Link href="/ja/tools/srt-time-shift" className="underline">SRT字幕の時間を一括調整</Link></li>
+            <li><Link href="/ja/tools/video-backup-guide" className="underline">動画とSRT字幕のバックアップ方法</Link></li>
+          </ul>
         )}
       </div>
 

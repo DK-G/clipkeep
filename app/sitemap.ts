@@ -37,7 +37,7 @@ const GALLERY_PLATFORMS = [
   "pinterest", "threads", "bluesky", "bilibili", "discord", "lemon8",
 ];
 
-const STATIC_PATHS = ["/about", "/faq", "/contact", "/status", "/blog", "/trending", "/latest"];
+const STATIC_PATHS = ["/about", "/faq", "/contact", "/status", "/blog"];
 const LEGAL_PATHS = ["/legal/privacy", "/legal/terms", "/legal/dmca", "/legal/cookies"];
 
 const SOLUTION_SLUGS = Array.from(new Set(pages.map((p) => p.slug)));
