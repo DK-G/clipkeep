@@ -17,7 +17,6 @@ import { usePlatformUsage } from "@/hooks/use-platform-usage";
 import { ExtractorForm } from "@/components/extractor-form";
 import { DownloadGuard } from "@/components/download-guard";
 import { MagicMomentCelebration } from "@/components/analytics/magic-moment-celebration";
-import { MonetaguBanner } from "@/components/ads/monetag-banner";
 import { PwaInstallBanner } from "@/components/pwa-install-banner";
 
 
@@ -651,10 +650,6 @@ export function ResultClient({ jobId, locale, initialData }: ResultClientProps) 
 
           </div>
         </main>
-
-        <div className="mt-10">
-          <MonetaguBanner zoneId="RESULT_FEED_BANNER_ZONE_ID" className="min-h-[90px]" />
-        </div>
 
         <div className="mt-6 space-y-10">
           <section className="rounded-3xl border border-slate-200/70 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/40 p-5 sm:p-6">

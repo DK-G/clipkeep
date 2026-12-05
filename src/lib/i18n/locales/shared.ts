@@ -121,6 +121,7 @@ function legalByLocale(locale: Locale) {
 
   const fallback = legalBaseEn;
   const current = localizedSections[locale];
+  const advertisingNotice = advertisingNotices[locale];
 
   const lastUpdatedMap: Record<Locale, string> = {
     en: 'Last updated: 2026-03-19',
@@ -139,8 +140,8 @@ function legalByLocale(locale: Locale) {
     privacy: {
       ...fallback.privacy,
       title: localizeLegalTitle(locale, 'privacy'),
-      lastUpdated: lastUpdatedMap[locale],
-      sections: current?.privacy ?? fallback.privacy.sections,
+      lastUpdated: lastUpdatedMap[locale].replace('2026-03-19', '2026-12-06'),
+      sections: [...(current?.privacy ?? fallback.privacy.sections), advertisingNotice],
     },
     terms: {
       ...fallback.terms,
@@ -151,8 +152,8 @@ function legalByLocale(locale: Locale) {
     cookies: {
       ...fallback.cookies,
       title: localizeLegalTitle(locale, 'cookies'),
-      lastUpdated: lastUpdatedMap[locale],
-      sections: current?.cookies ?? fallback.cookies.sections,
+      lastUpdated: lastUpdatedMap[locale].replace('2026-03-19', '2026-12-06'),
+      sections: [...(current?.cookies ?? fallback.cookies.sections), advertisingNotice],
     },
     dmca: {
       ...fallback.dmca,
@@ -162,6 +163,49 @@ function legalByLocale(locale: Locale) {
     },
   };
 }
+
+const advertisingNotices: Record<Locale, LegalSection> = {
+  en: {
+    title: 'Advertising and affiliate links',
+    content: 'Monetag ads are paused. Third-party advertisers may have set cookies during earlier visits. If you follow a labeled affiliate link, Amazon may use cookies or similar technologies to attribute purchases. You can block or remove cookies and disable site notifications through your browser settings.',
+  },
+  ja: {
+    title: '広告とアフィリエイトリンク',
+    content: '現在、Monetagの広告配信を停止しています。過去のアクセス時に第三者の広告事業者がCookieを保存した可能性があります。広告と表示されたアフィリエイトリンクからAmazonに移動すると、Amazonが購入の計測にCookieなどを使用する場合があります。Cookieの拒否・削除やサイトの通知の無効化は、ブラウザーの設定から行えます。',
+  },
+  ar: {
+    title: 'الإعلانات وروابط التسويق بالعمولة',
+    content: 'إعلانات Monetag متوقفة مؤقتًا. ربما خزّن معلنون خارجيون ملفات تعريف ارتباط أثناء زيارات سابقة. إذا اتبعت رابط تسويق بالعمولة يحمل علامة توضيحية، فقد تستخدم Amazon ملفات تعريف الارتباط أو تقنيات مشابهة لنسب المشتريات إلى الرابط. يمكنك حظر ملفات تعريف الارتباط أو حذفها وتعطيل إشعارات الموقع من إعدادات المتصفح.',
+  },
+  es: {
+    title: 'Publicidad y enlaces de afiliado',
+    content: 'Los anuncios de Monetag están en pausa. Es posible que anunciantes externos hayan guardado cookies durante visitas anteriores. Si sigues un enlace de afiliado identificado, Amazon puede usar cookies o tecnologías similares para atribuir las compras. Puedes bloquear o borrar cookies y desactivar las notificaciones del sitio en la configuración del navegador.',
+  },
+  pt: {
+    title: 'Publicidade e links de afiliado',
+    content: 'Os anúncios da Monetag estão pausados. Anunciantes de terceiros podem ter gravado cookies em visitas anteriores. Ao seguir um link de afiliado identificado, a Amazon pode usar cookies ou tecnologias semelhantes para atribuir compras. Você pode bloquear ou excluir cookies e desativar notificações do site nas configurações do navegador.',
+  },
+  fr: {
+    title: 'Publicité et liens d’affiliation',
+    content: 'Les annonces Monetag sont suspendues. Des annonceurs tiers ont pu déposer des cookies lors de visites précédentes. Si vous suivez un lien d’affiliation signalé, Amazon peut utiliser des cookies ou des technologies similaires pour attribuer les achats. Vous pouvez bloquer ou supprimer les cookies et désactiver les notifications du site dans les paramètres de votre navigateur.',
+  },
+  id: {
+    title: 'Iklan dan tautan afiliasi',
+    content: 'Iklan Monetag sedang dijeda. Pengiklan pihak ketiga mungkin telah menyimpan cookie saat kunjungan sebelumnya. Jika Anda membuka tautan afiliasi berlabel, Amazon dapat menggunakan cookie atau teknologi serupa untuk mengaitkan pembelian dengan tautan tersebut. Anda dapat memblokir atau menghapus cookie dan menonaktifkan notifikasi situs melalui pengaturan browser.',
+  },
+  hi: {
+    title: 'विज्ञापन और अफ़िलिएट लिंक',
+    content: 'Monetag के विज्ञापन फ़िलहाल रुके हुए हैं। संभव है कि पिछली विज़िट के दौरान तृतीय-पक्ष विज्ञापनदाताओं ने कुकीज़ सेट की हों। किसी चिह्नित अफ़िलिएट लिंक से जाने पर, Amazon खरीदारी का श्रेय तय करने के लिए कुकीज़ या ऐसी ही तकनीकों का उपयोग कर सकता है। आप ब्राउज़र की सेटिंग में कुकीज़ ब्लॉक या हटा सकते हैं और साइट की सूचनाएँ बंद कर सकते हैं।',
+  },
+  de: {
+    title: 'Werbung und Affiliate-Links',
+    content: 'Monetag-Anzeigen sind pausiert. Drittanbieter könnten bei früheren Besuchen Cookies gesetzt haben. Wenn Sie einem gekennzeichneten Affiliate-Link folgen, kann Amazon Cookies oder ähnliche Technologien nutzen, um Käufe zuzuordnen. In den Browsereinstellungen können Sie Cookies blockieren oder löschen und Website-Benachrichtigungen deaktivieren.',
+  },
+  tr: {
+    title: 'Reklamlar ve satış ortaklığı bağlantıları',
+    content: 'Monetag reklamları duraklatıldı. Üçüncü taraf reklamverenler önceki ziyaretler sırasında çerez yerleştirmiş olabilir. İşaretli bir satış ortaklığı bağlantısını izlerseniz Amazon, satın alma işlemlerini bağlantıyla ilişkilendirmek için çerez veya benzer teknolojiler kullanabilir. Tarayıcı ayarlarından çerezleri engelleyebilir veya silebilir, site bildirimlerini kapatabilirsiniz.',
+  },
+};
 
 const aboutBaseEn: AboutDict = {
   title: 'About ClipKeep',
