@@ -1,17 +1,12 @@
 <!-- CURRENT-START / ここだけを常に最新に保つ。ここより下は履歴で、読むのは必要時のみ。
      日次・週次ループへ: 「現在地」セクションはこのブロック内に**常に1つだけ**。更新は追記ではなく
      差し替えで行い、前回分はブロックの外（下の履歴側）へ送ること（D:\dev\AGENTS.md「CURRENT ブロック」）。 -->
-## 現在地（2026-10-15・凍結中）
+## 現在地（2026-12-09）
 
-- フェーズ: **凍結**。サイト `clipkeep.net` は公開したまま、自動の改善ループは止めている。
-- 最後の出荷: 2026-10-15（`24d344a`・12 ページの架空の AggregateRating（4.8 点・件数は創作）を削除。
-  Google の評価スニペット規約違反のため。凍結中の単発修正）。10-15 の確認で GA4 の利用者は人間でなく、抽出は 06-09 以降 0 件。
-- 自動ループ: scheduled task 3 本（日次グロース・週次戦略・週次点検）は 2026-10-10 に削除済み。
-  写しは `D:\dev\agents\archive\clipkeep-routines-2026-10-10`。
-- 進行中: なし。worktree `growth-measurement-gaps`（branch `agent/extract-io-tests`）は main と同じ位置で未着手。
-- 再開する時に最初に見るもの: `docs/strategy/growth-strategy.md`（北極星 = Monetag タグロード数/日）と、
-  下の「旧・現在地の世代（2026-09-03 分）」の次の一手 3 件・ユーザー判断待ち 3 件。
-- 再開の初手は `npm run check:loop`（デプロイ経路・本番の健全性・計測プローブを先に確かめる）。
+- 日本語の動画撮影用SDカード判定を1機種で検証。対象はSony ZV-E10 II。[方針と評価方法](docs/strategy/sd-card-pilot.md)。
+- 12月8日に日本語トップからバックアップガイドへの導線を本番公開。Monetagは停止中。
+- SDカード判定の作業ブランチは codex/clipkeep-sd-card。公開状態と検証は [引き継ぎ](AGENT_RESULT.md) を参照。
+- 次の判断は登録後の検索流入、判定完了、Amazonリンク選択、専用IDの発送・紹介料による。ページ別Amazon IDは未確認。
 
 <!-- CURRENT-END -->
 

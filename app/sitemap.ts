@@ -92,6 +92,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   });
 
   entries.push({
+    url: getLocalizedUrl('/tools/zv-e10-ii-sd-card', 'ja'),
+    lastModified: new Date('2026-12-09'),
+  });
+
+  entries.push({
     url: getLocalizedUrl('/tools/video-backup-guide', 'ja'),
     lastModified: new Date('2026-12-02'),
   });

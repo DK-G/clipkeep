@@ -600,6 +600,7 @@ export default async function HomePage({ searchParams }: HomeProps) {
           <ul className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-3 font-semibold text-indigo-700 underline-offset-4 dark:text-indigo-300">
             <li><Link href="/ja/tools/srt-time-shift" className="underline">SRT字幕の時間を一括調整</Link></li>
             <li><Link href="/ja/tools/video-backup-guide" className="underline">動画とSRT字幕のバックアップ方法</Link></li>
+            <li><Link href="/ja/tools/zv-e10-ii-sd-card" className="underline">ZV-E10 IIの撮影時間とSDカードを判定</Link></li>
           </ul>
         )}
       </div>

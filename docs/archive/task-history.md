@@ -351,3 +351,15 @@
   3. 優先2: `twitter.ts:186-215` の 401 明示分類（実装・テスト・push はデプロイ非依存で先行可）。
 - ブロッカー/外部待ち: デプロイ断絶33日（wrangler 未ログイン・`3bd3cb6` 未反映23日目）・twitter 401 約37日。ユーザー判断待ち3件＝①柱2凍結（HC-11 で理由が二重化）②ar を柱1優先ロケールから外すか ③週次レビューへ実装権限1件（#010 提案6）。
 - 直近の重い判断: #010＝GA4 `page_view` 初発火により「28日間で人間らしいセッションは1件のみ」が確定（#007〜#009 の「未計測」説明は誤り）・両 impressions 減で初の非成長カウント（1/8）・pt 優位3週連続。詳細: [`docs/ops/weekly_review_2026-08-16.md`](docs/ops/weekly_review_2026-08-16.md)／実測値と旧版原文: [`docs/archive/task-history.md`](docs/archive/task-history.md)
+
+## 現在地（2026-10-15・凍結中）
+
+- フェーズ: **凍結**。サイト `clipkeep.net` は公開したまま、自動の改善ループは止めている。
+- 最後の出荷: 2026-10-15（`24d344a`・12 ページの架空の AggregateRating（4.8 点・件数は創作）を削除。
+  Google の評価スニペット規約違反のため。凍結中の単発修正）。10-15 の確認で GA4 の利用者は人間でなく、抽出は 06-09 以降 0 件。
+- 自動ループ: scheduled task 3 本（日次グロース・週次戦略・週次点検）は 2026-10-10 に削除済み。
+  写しは `D:\dev\agents\archive\clipkeep-routines-2026-10-10`。
+- 進行中: なし。worktree `growth-measurement-gaps`（branch `agent/extract-io-tests`）は main と同じ位置で未着手。
+- 再開する時に最初に見るもの: `docs/strategy/growth-strategy.md`（北極星 = Monetag タグロード数/日）と、
+  下の「旧・現在地の世代（2026-09-03 分）」の次の一手 3 件・ユーザー判断待ち 3 件。
+- 再開の初手は `npm run check:loop`（デプロイ経路・本番の健全性・計測プローブを先に確かめる）。
