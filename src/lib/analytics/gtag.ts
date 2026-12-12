@@ -6,9 +6,7 @@ declare global {
   }
 }
 
-type AnalyticsCommand =
-  | ['event', string, Record<string, unknown>]
-  | ['config', string, Record<string, unknown>];
+type AnalyticsCommand = ['event', string, Record<string, unknown>];
 
 const IS_DEV = process.env.NODE_ENV === 'development';
 const MAX_FLUSH_ATTEMPTS = 20;
@@ -123,27 +121,6 @@ export function trackEventAndWait(
 
     sendEvent(name, params, finish);
     window.setTimeout(finish, timeoutMs);
-  });
-}
-
-export function trackPageView(gaId: string, url: string): void {
-  if (IS_DEV) {
-    const isSilent = typeof window !== 'undefined' && window.localStorage?.getItem('clipkeep_analytics_silent') === 'true';
-    if (!isSilent) {
-      console.log(`[Analytics] PageView: ${url} (GA_ID: ${gaId})`);
-    }
-  }
-
-  if (typeof window === 'undefined') return;
-  if (typeof window.gtag !== 'function') {
-    queueCommand(['config', gaId, { page_path: url }]);
-    if (IS_DEV) console.warn('[Analytics] gtag not found for pageview');
-    return;
-  }
-
-  flushQueuedEvents();
-  window.gtag('config', gaId, {
-    page_path: url,
   });
 }
 

@@ -4,7 +4,6 @@ import Script from 'next/script';
 import { HeaderShell } from '@/components/header-shell';
 import { Footer } from '@/components/footer';
 import { LocaleUpdater } from '@/components/locale-updater';
-import { AnalyticsPageView } from '@/components/analytics-page-view';
 import { GrowthLoopTracker } from '@/components/analytics/growth-loop-tracker';
 import { SITE_URL } from '@/lib/site-url';
 import { SUPPORTED_LOCALES } from '@/lib/metadata-helper';
@@ -94,11 +93,8 @@ export default function RootLayout({
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="afterInteractive" data-cfasync="false" />
             <Script id="ga-init" strategy="afterInteractive" data-cfasync="false">
-              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} window.gtag = gtag; gtag('js', new Date()); gtag('config', '${gaId}', { send_page_view: false });`}
+              {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} window.gtag = gtag; gtag('js', new Date()); gtag('config', '${gaId}');`}
             </Script>
-            <Suspense fallback={null}>
-              <AnalyticsPageView gaId={gaId} />
-            </Suspense>
             <GrowthLoopTracker />
           </>
         )}
