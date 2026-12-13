@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { checkExtractRateLimit, getClientKey } from './extract';
+import { checkExtractRateLimit, checkProxyRateLimit, getClientKey } from './extract';
 
 // HC-9 (backlog #010 優先3): pin the rate-limit layer's contract so that the
 // fail-closed behaviour cannot regress silently.
@@ -12,7 +12,7 @@ import { checkExtractRateLimit, getClientKey } from './extract';
 //     `checkViaEndpoint` builds an `AbortSignal.timeout(5000)` that would
 //     otherwise be captured by the fake clock.
 
-const ENV_KEYS = ['RATE_LIMIT_WINDOW_MS', 'RATE_LIMIT_LIMIT', 'RATE_LIMIT_DO_ENDPOINT'] as const;
+const ENV_KEYS = ['RATE_LIMIT_WINDOW_MS', 'RATE_LIMIT_LIMIT', 'RATE_LIMIT_DO_ENDPOINT', 'PROXY_RATE_LIMIT_LIMIT'] as const;
 
 let savedEnv: Record<string, string | undefined> = {};
 let keySeq = 0;
@@ -303,5 +303,43 @@ describe('checkExtractRateLimit - malformed env (HC-10 characterisation)', () =>
     // now - NaN is NaN, so `t > NaN` is false: every timestamp is trimmed away
     // and the bucket can never reach the limit.
     expect((await checkExtractRateLimit(key)).limited).toBe(false);
+  });
+});
+
+describe('checkProxyRateLimit', () => {
+  it('uses its own ceiling (default 120/min), not the extract limit', async () => {
+    process.env.RATE_LIMIT_LIMIT = '1';
+    const key = freshKey('proxy-default');
+    setNow(2_000_000);
+
+    for (let i = 0; i < 120; i += 1) {
+      expect((await checkProxyRateLimit(key)).limited).toBe(false);
+    }
+    const over = await checkProxyRateLimit(key);
+    expect(over.limited).toBe(true);
+    expect(over.limit).toBe(120);
+  });
+
+  it('keeps a separate bucket from extraction for the same client', async () => {
+    process.env.RATE_LIMIT_LIMIT = '1';
+    process.env.PROXY_RATE_LIMIT_LIMIT = '1';
+    const key = freshKey('proxy-separate');
+    setNow(3_000_000);
+
+    expect((await checkExtractRateLimit(key)).limited).toBe(false);
+    expect((await checkProxyRateLimit(key)).limited).toBe(false);
+    expect((await checkExtractRateLimit(key)).limited).toBe(true);
+    expect((await checkProxyRateLimit(key)).limited).toBe(true);
+  });
+
+  it('sends the prefixed key to the Durable Object endpoint', async () => {
+    process.env.RATE_LIMIT_DO_ENDPOINT = 'https://rate-limit.example';
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ limited: false, retryAfterSec: 0 })));
+    vi.stubGlobal('fetch', fetchMock);
+
+    const result = await checkProxyRateLimit('203.0.113.7');
+    expect(result.source).toBe('do');
+    const body = JSON.parse((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as string);
+    expect(body).toMatchObject({ key: 'proxy:203.0.113.7', limit: 120 });
   });
 });

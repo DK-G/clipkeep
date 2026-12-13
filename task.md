@@ -7,6 +7,7 @@
 - 12月8日に日本語トップからバックアップガイドへの導線を本番公開。Monetagは停止中。
 - SDカード判定の作業ブランチは codex/clipkeep-sd-card。公開状態と検証は [引き継ぎ](AGENT_RESULT.md) を参照。
 - 次の判断は登録後の検索流入、判定完了、Amazonリンク選択、専用IDの発送・紹介料による。ページ別Amazon IDは未確認。
+- 12-13 セキュリティ点検の修正（branch `security/proxy-hardening-20261213`・未 deploy）: メディア中継がリダイレクト先を許可ホストで検査し、回数制限（`proxy:` 別枠・既定 120/分）を持つ。依存は `npm audit fix` まで。puppeteer 2.x（HC-11）は本番のブラウザ機能で確かめられる時に。[点検報告](D:\dev\agents\reports\security-audit-2026-12-13.md)
 
 <!-- CURRENT-END -->
 

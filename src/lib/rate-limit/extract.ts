@@ -58,6 +58,23 @@ export type RateLimitResult = {
 export async function checkExtractRateLimit(key: string): Promise<RateLimitResult> {
   const windowMs = parseInt(process.env.RATE_LIMIT_WINDOW_MS ?? String(DEFAULT_WINDOW_MS), 10);
   const limit = parseInt(process.env.RATE_LIMIT_LIMIT ?? String(DEFAULT_LIMIT), 10);
+  return checkRateLimit(key, windowMs, limit);
+}
+
+const DEFAULT_PROXY_LIMIT = 120;
+
+/**
+ * Media proxy budget. Kept in its own bucket (`proxy:` prefix) with a higher
+ * ceiling than extraction, because one result page can load several media
+ * files through the proxy.
+ */
+export async function checkProxyRateLimit(key: string): Promise<RateLimitResult> {
+  const windowMs = parseInt(process.env.RATE_LIMIT_WINDOW_MS ?? String(DEFAULT_WINDOW_MS), 10);
+  const limit = parseInt(process.env.PROXY_RATE_LIMIT_LIMIT ?? String(DEFAULT_PROXY_LIMIT), 10);
+  return checkRateLimit(`proxy:${key}`, windowMs, limit);
+}
+
+async function checkRateLimit(key: string, windowMs: number, limit: number): Promise<RateLimitResult> {
   const endpoint = process.env.RATE_LIMIT_DO_ENDPOINT?.trim();
   const now = Date.now();
 

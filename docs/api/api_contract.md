@@ -34,6 +34,8 @@
 
 ### 3.3 GET `/api/v1/extract/proxy`
 - Proxies downloadable media URLs and supports download intent (`dl=1`).
+- Only allowlisted SNS media hosts (`src/lib/proxy/target.ts`). Redirects are followed by hand, at most 3 hops, and every hop must pass the same allowlist; a redirect off the list returns `403`.
+- Rate limited per client in its own bucket (`proxy:<ip>`): `PROXY_RATE_LIMIT_LIMIT` per `RATE_LIMIT_WINDOW_MS` (default 120 per 60 s). Over the limit returns `429` with `Retry-After`.
 
 ## 4. Gallery Endpoints
 
