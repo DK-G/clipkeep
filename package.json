@@ -36,7 +36,7 @@
         "check:release:test": "powershell -ExecutionPolicy Bypass -File .\\\\scripts\\\\release_gate.ps1 -ConfigPath .\\\\wrangler.test.toml -ExpectedWorkerName clipkeep-web-test -WebBaseUrl https://clipkeep-web-test.liminality-3110.workers.dev -ApiBaseUrl https://clipkeep-web-test.liminality-3110.workers.dev/api/v1 -SkipD1"
     },
     "dependencies": {
-        "@cloudflare/puppeteer": "^1.0.6",
+        "@cloudflare/puppeteer": "^2.0.1",
         "next": "15.5.29",
         "react": "19.0.0",
         "react-dom": "19.0.0"
