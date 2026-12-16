@@ -1,5 +1,6 @@
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
+import { JAPANESE_TOOLS } from './src/lib/japanese-tools';
 
 const PATH_LOCALES = new Set(['ja', 'pt', 'ar']);
 const PUBLIC_FILE = /\.[^/]+$/;
@@ -48,12 +49,21 @@ export function middleware(request: NextRequest) {
 
   const segments = pathname.split('/').filter(Boolean);
   const locale = segments[0];
+  const hasPathLocale = PATH_LOCALES.has(locale);
+  const unlocalizedPath = hasPathLocale ? `/${segments.slice(1).join('/')}` : pathname;
 
-  if (!locale || !PATH_LOCALES.has(locale)) {
+  if (JAPANESE_TOOLS.has(unlocalizedPath) && (locale !== 'ja' || searchParams.has('locale'))) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/ja${unlocalizedPath}`;
+    url.searchParams.delete('locale');
+    return NextResponse.redirect(url, 308);
+  }
+
+  if (!hasPathLocale) {
     return NextResponse.next();
   }
 
-  const rewrittenPath = `/${segments.slice(1).join('/')}`;
+  const rewrittenPath = unlocalizedPath;
   const url = request.nextUrl.clone();
   url.pathname = rewrittenPath === '/' ? '/' : rewrittenPath.replace(/\/+$/, '') || '/';
   url.searchParams.set('locale', locale);

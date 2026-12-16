@@ -4,6 +4,7 @@ import { buildLocaleAlternates, getLocalizedUrl } from "@/lib/metadata-helper";
 import type { Locale } from "@/lib/i18n/ui";
 import { pages } from "@/lib/solution-pages/store";
 import { loadLiveTopics } from "@/lib/trends/live";
+import { JAPANESE_TOOLS } from "@/lib/japanese-tools";
 
 // Live trend topics are written to KV at runtime by the hourly cron, so the
 // sitemap must execute per request (no static cache of the KV-sourced section).
@@ -86,20 +87,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entries.push(...makeEntries(path, ALL_LOCALES, 0.5, "monthly"));
   }
 
-  entries.push({
-    url: getLocalizedUrl('/tools/srt-time-shift', 'ja'),
-    lastModified: new Date('2026-12-02'),
-  });
-
-  entries.push({
-    url: getLocalizedUrl('/tools/zv-e10-ii-sd-card', 'ja'),
-    lastModified: new Date('2026-12-09'),
-  });
-
-  entries.push({
-    url: getLocalizedUrl('/tools/video-backup-guide', 'ja'),
-    lastModified: new Date('2026-12-02'),
-  });
+  for (const [path, lastModified] of JAPANESE_TOOLS) {
+    entries.push({ url: getLocalizedUrl(path, 'ja'), lastModified: new Date(lastModified) });
+  }
 
   // ── Platform status (Track A linkable asset, English-only data page) ──────
   entries.push({

@@ -81,3 +81,29 @@ describe("default (en) and unknown segments are not rewritten", () => {
     },
   );
 });
+
+describe("Japanese-only tool URLs", () => {
+  it.each(["srt-time-shift", "video-backup-guide", "zv-e10-ii-sd-card"])(
+    "consolidates aliases of %s and serves the Japanese URL",
+    (slug) => {
+      const path = `/tools/${slug}`;
+      for (const alias of [path, `/pt${path}`, `/ar${path}`, `/ja${path}?locale=en`]) {
+        const separator = alias.includes("?") ? "&" : "?";
+        const result = middleware(req(`https://clipkeep.net${alias}${separator}utm_source=example`));
+        expect(result.status).toBe(308);
+        expect(result.headers.get("location")).toBe(`https://clipkeep.net/ja${path}?utm_source=example`);
+      }
+
+      const result = middleware(req(`https://clipkeep.net/ja${path}?utm_source=example`));
+      expect(result.headers.has("location")).toBe(false);
+      const target = rewriteTarget(result);
+      expect(target?.pathname).toBe(path);
+      expect(target?.searchParams.get("locale")).toBe("ja");
+      expect(target?.searchParams.get("utm_source")).toBe("example");
+    },
+  );
+
+  it("passes the standalone subtitle form through", () => {
+    expect(isNext(middleware(req("https://clipkeep.net/tools/srt-time-shift-form.html")))).toBe(true);
+  });
+});
