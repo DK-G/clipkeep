@@ -7,7 +7,7 @@ import CardForm from './card-form';
 const title = 'ZV-E10 IIのSDカードは何分撮れる？64GB・128GBの撮影時間';
 export const metadata: Metadata = {
   title,
-  description: 'Sony ZV-E10 II（ZV-E10M2）の4K・HD 60pで、64GBと128GBのSDカードに何分記録できるかを比較。撮影予定に必要な容量と速度も判定できます。',
+  description: 'Sony ZV-E10 II（ZV-E10M2）の4K・HD 60pで、64GBと128GBのSDカードに何分記録できるかを比較。U3・V60・V90の使い分けを確認し、撮影予定に必要な容量と速度を判定できます。',
   alternates: { canonical: getLocalizedUrl('/tools/zv-e10-ii-sd-card', 'ja') },
 };
 const guide = 'https://helpguide.sony.net/ilc/2430/v1/ja/contents/';
@@ -15,6 +15,15 @@ export default function CardPage() {
   return <main lang="ja" dir="ltr" className="mx-auto max-w-3xl space-y-7 px-4 py-12">
     <h1 className="text-3xl font-bold">ZV-E10 IIの動画撮影に必要なSDカード</h1>
     <p>Sony ZV-E10 II（ZV-E10M2）の4K・60pをXAVC S 4K・200Mbpsで撮ると、64GBは約35分、128GBは約70分が目安です（プロキシー切）。<a className="underline" href="#recording-times">設定別の撮影時間</a>を比べたり、予定に合うカードの速度と容量を判定したりできます。</p>
+    <section className="space-y-2" aria-labelledby="card-speed">
+      <h2 id="card-speed" className="text-xl font-bold">4K 60pのSDカードはU3・V60・V90のどれが必要？</h2>
+      <ul className="list-disc space-y-1 pl-5">
+        <li><strong>U3以上</strong>を使うのは、プロキシー切のXAVC S 4K・XAVC HS 4K。SDHCとSDXCに対応します。</li>
+        <li><strong>V60以上のSDXC</strong>が必要なのは、プロキシー入のXAVC S 4K・XAVC HS 4Kです。</li>
+        <li><strong>V90以上のSDXC</strong>が必要なのは、XAVC S-I 4Kです。この記録方式ではプロキシーを使えません。</li>
+      </ul>
+      <p>通常動画の条件です。カメラの記録方式とプロキシー設定を確認し、下のフォームで速度と容量を合わせて判定できます。</p>
+    </section>
     <CardForm />
     <section className="space-y-3" aria-labelledby="recording-times">
       <h2 id="recording-times" className="scroll-mt-20 text-xl font-bold">64GB・128GBに記録できる時間</h2>
